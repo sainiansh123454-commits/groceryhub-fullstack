@@ -1,1 +1,300 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#167c45">
+  <meta name="description" content="GroceryHub - Fresh groceries delivered to your doorstep.">
+  <title>GroceryHub | Freshness Delivered</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-icon">G</span>
+        <span>Grocery<span class="logo-green">Hub</span></span>
+      </a>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="search" id="searchInput" placeholder="Search fruits, vegetables, dairy...">
+      </div>
+
+      <div class="nav-actions">
+        <button class="location-btn" id="locationBtn" type="button">
+          <span>📍</span>
+          <span id="locationText">Set location</span>
+        </button>
+
+        <button class="nav-btn" id="accountBtn" type="button">Account</button>
+
+        <button class="cart-btn" id="cartBtn" type="button">
+          🛒 Cart <span id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-content">
+        <span class="eyebrow">FRESHNESS AT YOUR DOORSTEP</span>
+        <h1>Groceries made <span>fresh & easy.</span></h1>
+        <p>Shop your daily essentials, fresh fruits and vegetables, and more — all in one place.</p>
+        <button class="primary-btn" id="shopNowBtn" type="button">Shop Now →</button>
+        <div class="hero-points">
+          <span>✓ Fresh products</span>
+          <span>✓ Easy ordering</span>
+          <span>✓ Secure payments</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-circle"></div>
+        <div class="hero-emoji">🛍️</div>
+        <div class="floating-card">🥬 Fresh every day</div>
+        <div class="floating-card second">🍎 Quality groceries</div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits container">
+      <div class="benefit">
+        <span>🚚</span>
+        <div><strong>Fast delivery</strong><small>At your doorstep</small></div>
+      </div>
+      <div class="benefit">
+        <span>🥦</span>
+        <div><strong>Fresh products</strong><small>Quality you can trust</small></div>
+      </div>
+      <div class="benefit">
+        <span>🔒</span>
+        <div><strong>Secure checkout</strong><small>Safe payment options</small></div>
+      </div>
+      <div class="benefit">
+        <span>💚</span>
+        <div><strong>Great value</strong><small>Everyday essentials</small></div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section container" id="categoriesSection">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">SHOP BY CATEGORY</span>
+          <h2>Explore categories</h2>
+        </div>
+      </div>
+      <div class="category-list" id="categoryList">
+        <button class="category-card active" data-category="All" type="button">
+          <span>🛒</span><strong>All</strong>
+        </button>
+        <button class="category-card" data-category="Fruits" type="button">
+          <span>🍎</span><strong>Fruits</strong>
+        </button>
+        <button class="category-card" data-category="Vegetables" type="button">
+          <span>🥦</span><strong>Vegetables</strong>
+        </button>
+        <button class="category-card" data-category="Dairy" type="button">
+          <span>🥛</span><strong>Dairy</strong>
+        </button>
+        <button class="category-card" data-category="Bakery" type="button">
+          <span>🍞</span><strong>Bakery</strong>
+        </button>
+        <button class="category-card" data-category="Beverages" type="button">
+          <span>🧃</span><strong>Beverages</strong>
+        </button>
+        <button class="category-card" data-category="Snacks" type="button">
+          <span>🍿</span><strong>Snacks</strong>
+        </button>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section container" id="productsSection">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">HANDPICKED FOR YOU</span>
+          <h2>Fresh picks</h2>
+          <p class="section-subtitle">Everyday essentials, selected with care.</p>
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="Sort products">
+          <option value="default">Sort: Recommended</option>
+          <option value="low">Price: Low to high</option>
+          <option value="high">Price: High to low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <p class="loading-message">Loading fresh products...</p>
+      </div>
+    </section>
+
+    <!-- Account panel -->
+    <section class="section container hidden" id="accountSection">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR GROCERYHUB ACCOUNT</span>
+          <h2>My account</h2>
+        </div>
+        <button class="outline-btn" id="closeAccountBtn" type="button">Back to shopping</button>
+      </div>
+
+      <div class="account-grid">
+        <div class="panel">
+          <h3>Sign in / Create account</h3>
+          <div class="form-tabs">
+            <button class="tab-btn active" id="loginTab" type="button">Login</button>
+            <button class="tab-btn" id="registerTab" type="button">Register</button>
+          </div>
+
+          <form id="loginForm">
+            <label>Email address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required>
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter password" required>
+            <button class="primary-btn full-btn" type="submit">Login</button>
+          </form>
+
+          <form id="registerForm" class="hidden">
+            <label>Full name</label>
+            <input type="text" id="registerName" placeholder="Your full name" required>
+            <label>Email address</label>
+            <input type="email" id="registerEmail" placeholder="you@example.com" required>
+            <label>Phone number</label>
+            <input type="tel" id="registerPhone" placeholder="10-digit mobile number" required>
+            <label>Password</label>
+            <input type="password" id="registerPassword" placeholder="Create password" minlength="6" required>
+            <button class="primary-btn full-btn" type="submit">Create account</button>
+          </form>
+
+          <div id="otpPanel" class="hidden">
+            <h4>Verify your account</h4>
+            <p class="muted">Enter the OTP sent to your email or phone.</p>
+            <label>Email OTP</label>
+            <input type="text" id="emailOtp" placeholder="Email OTP" inputmode="numeric">
+            <label>SMS OTP</label>
+            <input type="text" id="smsOtp" placeholder="SMS OTP" inputmode="numeric">
+            <button class="primary-btn full-btn" id="verifyOtpBtn" type="button">Verify OTP</button>
+            <button class="text-btn" id="resendOtpBtn" type="button">Resend OTP</button>
+          </div>
+
+          <div class="divider"><span>OR</span></div>
+          <div id="googleButton" class="google-button-wrap">
+            <button class="google-btn" id="googleLoginBtn" type="button">
+              <strong>G</strong> Continue with Google
+            </button>
+          </div>
+        </div>
+
+        <div class="panel profile-panel">
+          <h3>Profile details</h3>
+          <div id="profileContent">
+            <p class="muted">Login to view and manage your profile, delivery addresses and orders.</p>
+          </div>
+          <div id="addressPanel" class="hidden">
+            <h4>Delivery address</h4>
+            <form id="addressForm">
+              <label>Full name</label>
+              <input id="addressName" required placeholder="Full name">
+              <label>Phone</label>
+              <input id="addressPhone" required placeholder="Phone number">
+              <label>House / Flat</label>
+              <input id="addressHouse" required placeholder="House or flat number">
+              <label>Street / Area</label>
+              <input id="addressStreet" required placeholder="Street or area">
+              <label>Landmark</label>
+              <input id="addressLandmark" placeholder="Nearby landmark">
+              <label>City</label>
+              <input id="addressCity" required placeholder="City">
+              <label>State</label>
+              <input id="addressState" required placeholder="State">
+              <label>PIN code</label>
+              <input id="addressPincode" required inputmode="numeric" placeholder="PIN code">
+              <button class="primary-btn full-btn" type="submit">Save address</button>
+            </form>
+          </div>
+          <div id="ordersContent" class="orders-content"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart drawer -->
+  <div class="overlay hidden" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-header">
+      <h2>Your cart <span id="drawerCartCount">(0)</span></h2>
+      <button class="close-btn" id="closeCartBtn" type="button">×</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="muted">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+      <div class="summary-row"><span>Delivery fee</span><strong id="cartDelivery">₹0</strong></div>
+      <div class="summary-row total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+      <button class="primary-btn full-btn" id="checkoutBtn" type="button">Proceed to checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout modal -->
+  <div class="modal-backdrop hidden" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Checkout</h2>
+        <button class="close-btn" id="closeCheckoutBtn" type="button">×</button>
+      </div>
+      <form id="checkoutForm">
+        <label>Delivery address</label>
+        <select id="checkoutAddress" required>
+          <option value="">Select saved address</option>
+        </select>
+        <label>Payment method</label>
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="COD" checked>
+            <span>💵 Cash on Delivery</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="RAZORPAY">
+            <span>💳 Online payment (UPI / Card)</span>
+          </label>
+        </div>
+        <div class="checkout-total">
+          <span>Order total</span><strong id="checkoutTotal">₹0</strong>
+        </div>
+        <button class="primary-btn full-btn" type="submit">Place order</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <a href="#" class="logo">
+        <span class="logo-icon">G</span>
+        <span>Grocery<span class="logo-green">Hub</span></span>
+      </a>
+      <p>Freshness delivered. Making everyday shopping simpler.</p>
+      <small>© <span id="year"></span> GroceryHub. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
